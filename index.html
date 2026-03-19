@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quick Barcode Scanner - Fast and reliable barcode & QR code scanner for iPhone and iPad. Scan, track and export your barcodes with ease.">
+    <title>Quick Barcode Scanner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #e8e0dc;
+            background: linear-gradient(160deg, #0d0807 0%, #1c0f0d 50%, #080404 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(140, 46, 36, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(89, 26, 20, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(140, 46, 36, 0.25);
+            border-radius: 28px;
+            padding: 48px 40px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(140, 46, 36, 0.10);
+            text-align: center;
+            backdrop-filter: blur(12px);
+            position: relative;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 0 24px rgba(140, 46, 36, 0.55));
+        }
+
+        h1 {
+            font-size: 2.0em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: rgba(140, 46, 36, 0.95);
+            margin-bottom: 28px;
+            font-size: 0.92em;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Scanner demo display */
+        .scanner-display {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(140, 46, 36, 0.20);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 32px;
+            margin-bottom: 32px;
+        }
+
+        .scanner-display .scan-icon {
+            font-size: 2.4em;
+            filter: drop-shadow(0 0 8px rgba(140, 46, 36, 0.6));
+        }
+
+        .scanner-display .scan-text {
+            text-align: left;
+        }
+
+        .scanner-display .scan-name {
+            font-size: 1.05em;
+            color: #ffffff;
+            font-weight: 600;
+            line-height: 1.3;
+            font-family: 'Menlo', 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .scanner-display .scan-sub {
+            font-size: 0.78em;
+            color: rgba(140, 46, 36, 0.85);
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .description {
+            margin-bottom: 28px;
+            color: rgba(232, 224, 220, 0.75);
+            line-height: 1.85;
+            font-size: 0.96em;
+        }
+
+        .features {
+            text-align: left;
+            margin: 28px 0;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(140, 46, 36, 0.14);
+            border-radius: 16px;
+        }
+
+        .features h3 {
+            color: rgba(140, 46, 36, 0.95);
+            margin-bottom: 14px;
+            font-size: 0.82em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 7px 0;
+            padding-left: 26px;
+            position: relative;
+            color: rgba(232, 224, 220, 0.80);
+            font-size: 0.94em;
+        }
+
+        .features li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #8c2e24;
+            font-size: 0.85em;
+            top: 9px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .stat {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(140, 46, 36, 0.16);
+            border-radius: 14px;
+            padding: 16px 10px;
+            font-size: 0.85em;
+        }
+
+        .stat .stat-icon {
+            font-size: 1.6em;
+            margin-bottom: 6px;
+        }
+
+        .stat .stat-title {
+            color: rgba(140, 46, 36, 0.75);
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+        }
+
+        .stat .stat-value {
+            color: rgba(255, 255, 255, 0.90);
+            font-weight: 600;
+            font-size: 0.92em;
+        }
+
+        .app-store-badge {
+            display: inline-block;
+            margin-top: 8px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .app-store-badge:hover {
+            opacity: 0.85;
+            transform: scale(1.03);
+        }
+
+        .app-store-badge img {
+            height: 56px;
+            filter: brightness(1.05);
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(140, 46, 36, 0.20);
+            margin: 28px 0;
+        }
+
+        .links {
+            margin-top: 16px;
+        }
+
+        .links a {
+            color: rgba(140, 46, 36, 0.75);
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+
+        .links a:hover {
+            color: #ffffff;
+        }
+
+        .footer {
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.22);
+            font-size: 0.82em;
+            line-height: 2;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 20px;
+            }
+            h1 {
+                font-size: 1.65em;
+            }
+            .scanner-display {
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px 20px;
+            }
+            .scanner-display .scan-text {
+                text-align: center;
+            }
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="icon">&#x1F4F7;</span>
+        <h1>Quick Barcode Scanner</h1>
+        <p class="subtitle">&#9632; &nbsp;Scan &middot; Track &middot; Export&nbsp; &#9632;</p>
+
+        <div class="scanner-display">
+            <div class="scan-icon">&#x1F4CA;</div>
+            <div class="scan-text">
+                <div class="scan-name">1234567890128</div>
+                <div class="scan-sub">EAN-13 &nbsp;&middot;&nbsp; Scanned just now</div>
+            </div>
+        </div>
+
+        <p class="description">
+            <strong style="color: #ffffff;">Quick Barcode Scanner</strong> is a fast and reliable barcode scanner for iPhone and iPad.
+            Scan any barcode or QR code instantly, build your scanned list, edit quantities manually, and export everything via email —
+            perfect for inventory, stock control, or just keeping track of items on the go.
+        </p>
+
+        <div class="features">
+            <h3>Features</h3>
+            <ul>
+                <li>Supports QR, EAN-8, EAN-13, UPC-A, UPC-E, Code 39, Code 93, Code 128, PDF417, Aztec, ITF, Data Matrix & more</li>
+                <li>Inventory mode — auto-scan with configurable interval</li>
+                <li>Manual quantity editing per barcode</li>
+                <li>Copy any barcode to clipboard with one tap</li>
+                <li>Export full list via email (plain text)</li>
+                <li>Full-screen viewfinder with animated overlay</li>
+                <li>Torch / flash control for low-light scanning</li>
+                <li>Compatible with iPhone and iPad</li>
+            </ul>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">&#128269;</div>
+                <div class="stat-title">Formats</div>
+                <div class="stat-value">15+ types</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#128230;</div>
+                <div class="stat-title">Mode</div>
+                <div class="stat-value">Inventory</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#128229;</div>
+                <div class="stat-title">Export</div>
+                <div class="stat-value">Email / Copy</div>
+            </div>
+        </div>
+
+        <a href="https://apps.apple.com/app/id1237149717" class="app-store-badge" target="_blank" rel="noopener">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&releaseDate=1280628000" alt="Download on the App Store">
+        </a>
+
+        <div class="divider"></div>
+
+        <div class="links">
+            <a href="mailto:support@nenwapicorp.com">Support</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Nena Wapi Software Corp. All rights reserved.</p>
+            <p>Made with &#9632; for fast &amp; reliable barcode scanning</p>
+        </div>
+    </div>
+</body>
+</html>
